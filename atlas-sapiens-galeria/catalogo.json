@@ -3,42 +3,50 @@
   {
    "id": "top",
    "nome": "Atlas TOP",
-   "desc": "Rankings mundiais"
+   "desc": "Rankings mundiais",
+   "g": "linear-gradient(135deg,#0C2239,#19728A)"
   },
   {
    "id": "geo",
    "nome": "Atlas GEO",
-   "desc": "Geopolítica e economia"
+   "desc": "Geopolítica e economia",
+   "img": "assets/banner_politics.jpg"
   },
   {
    "id": "arts",
    "nome": "Atlas Arts",
-   "desc": "Artes e artistas"
+   "desc": "Artes e artistas",
+   "img": "assets/banner_arts.jpg"
   },
   {
    "id": "history",
    "nome": "Atlas History",
-   "desc": "História e civilizações"
+   "desc": "História e civilizações",
+   "img": "assets/banner_history.jpg"
   },
   {
    "id": "science",
    "nome": "Atlas Science",
-   "desc": "Ciência e astronomia"
+   "desc": "Ciência e astronomia",
+   "img": "assets/banner_science.jpg"
   },
   {
    "id": "nature",
    "nome": "Atlas Nature",
-   "desc": "Natureza e biodiversidade"
+   "desc": "Natureza e biodiversidade",
+   "g": "linear-gradient(135deg,#0b2a24,#2f7a55)"
   },
   {
    "id": "maps",
    "nome": "Atlas Maps",
-   "desc": "Mapas e geografia"
+   "desc": "Mapas e geografia",
+   "img": "assets/banner_geo.jpg"
   },
   {
    "id": "future",
    "nome": "Atlas Future",
-   "desc": "Tecnologia e inovação"
+   "desc": "Tecnologia e inovação",
+   "g": "linear-gradient(135deg,#0C2239,#5b3f8f)"
   }
  ],
  "itens": [

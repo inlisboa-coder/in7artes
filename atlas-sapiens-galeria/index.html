@@ -1,119 +1,184 @@
 <!doctype html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Galeria Atlas Sapiens</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Galeria de infografias Atlas Sapiens: rankings mundiais, geografia, natureza e cultura geral.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<meta property="og:title" content="Atlas Sapiens · Galeria de infografias">
+<meta property="og:description" content="Rankings, mapas e cultura geral. Os Maiores do planeta, tema a tema.">
+<meta property="og:image" content="assets/AtlasSapiens_OpenGraph_1200x630.jpg">
+<link rel="icon" type="image/png" href="assets/AtlasSapiens_favicon_512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <style>
-/* VOICE everyday: galeria editorial de cultura geral
-   IDEA uma folha de atlas: legenda à margem, mar e terra como campos de cor, cada infografia é uma "prancha"
-   PICTURE a grelha de pranchas, cada uma com o seu ranking desenhado em barras; na ficha, a barra grande
-   COLOUR mar #bfe3ee, terra #fbfbf2, castanho de curva de nível #a8551b, tinta #13242e, magenta de rota #d6127e
-   TYPE Overpass 800 + Overpass
-   LAYOUT faixa de mar com título e filtros por coleção; grelha de pranchas por baixo; no telemóvel uma coluna */
+/* VOICE everyday: galeria editorial de cultura geral da marca Atlas Sapiens
+   IDEA o globo-livro da marca: noite azul-marinho com meridianos, pranchas de atlas em papel marfim
+   PICTURE o símbolo globo+livro desenhado em grande no topo, com órbitas; banners da marca nas coleções; barras dos rankings
+   COLOUR marinho #0C2239, ouro #DCAF68/#BA8B46, petróleo #19728A/#71C2C3, marfim #FAF8F2
+   TYPE Inter 800/300 (a mesma do logótipo)
+   LAYOUT faixa marinha com título à esquerda e símbolo à direita; coleções em 4 colunas; pranchas em 3; telemóvel em 1 */
 :root{color-scheme:light dark;
---mar:light-dark(#bfe3ee,#0f2a35);--terra:light-dark(#fbfbf2,#0d1c24);--cartao:light-dark(#ffffff,#132630);
---tinta:light-dark(#13242e,#e8f1f3);--suave:light-dark(#4a5e68,#9fb4bc);--curva:light-dark(#a8551b,#e0955c);
---rota:light-dark(#d6127e,#ff5fae);--linha:light-dark(#d9dccf,#25414d);--aviso:light-dark(#fff1d6,#3a2c12)}
+--marinho:#0C2239;--marinho2:#12385a;--ouro:#DCAF68;--ouro2:light-dark(#9a6f2f,#DCAF68);--petroleo:light-dark(#19728A,#71C2C3);
+--fundo:light-dark(#FAF8F2,#08182a);--cartao:light-dark(#ffffff,#0f2740);--tinta:light-dark(#0C2239,#F2EFE6);
+--suave:light-dark(#52606e,#a9b8c6);--linha:light-dark(#e3ddcf,#1d3d5c);--barra:light-dark(#19728A,#71C2C3);--aviso:light-dark(#f6ead2,#3a2e17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--terra);color:var(--tinta);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--rota);outline-offset:3px}
-.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
-.topo{background:var(--mar);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
-.barra{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:14px}
-.marca{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-.barra nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-.barra nav a{text-decoration:none;color:var(--suave)}
-.barra nav a:hover{color:var(--tinta)}
-.cab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:28px}
 h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(36px,5.4vw,56px)}
-.cab p{margin:0;color:var(--suave);max-width:52ch}
-.legenda{background:var(--terra);border:1px solid var(--linha);padding:14px 16px;font-size:14px}
-.legenda b{display:block;font-size:13px;color:var(--curva);margin-bottom:6px}
-.legenda dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
-.legenda dd{margin:0;color:var(--suave)}
-.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:24px;padding-bottom:2px}
-.filtros::-webkit-scrollbar{display:none}
-.filtros button{flex:none;font:inherit;font-size:14px;white-space:nowrap;border:1px solid var(--tinta);background:transparent;color:var(--tinta);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--mar)}
-.filtros small{opacity:.7;margin-left:4px}
-.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.prancha{background:var(--cartao);border:1px solid var(--linha);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;text-decoration:none;cursor:pointer}
-.prancha:hover{border-color:var(--curva)}
-.prancha .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--suave)}
-.prancha h3{font-size:22px}
-.selo{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--aviso);color:var(--tinta);white-space:nowrap}
-.rows{display:grid;gap:5px;font-size:13.5px}
-.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;gap:8px;align-items:center}
-.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row i{display:block;height:10px;background:var(--curva);opacity:.55}
-.row:first-child i{background:var(--rota);opacity:1}
+.hero{position:relative;overflow:hidden;color:#F2EFE6;background:radial-gradient(120% 90% at 85% 40%,#1a4f6e 0%,#0f2d4a 45%,#0a1a2e 100%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:clamp(36px,5vw,72px)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,transparent 1.5px);background-size:120px 120px;background-position:30px 50px;opacity:.35;pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F2EFE6}
+.lockup svg{width:46px;height:46px;flex:none}
+.lockup b{display:block;font-weight:700;letter-spacing:.14em;font-size:17px;line-height:1}
+.lockup span{display:block;font-weight:300;letter-spacing:.32em;font-size:13px;color:var(--ouro);margin-top:5px}
+.barra nav{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
+.barra nav a{text-decoration:none;color:#cfd9e3}
+.barra nav a:hover{color:var(--ouro)}
+.barra nav a.cta{color:#0C2239;background:var(--ouro);padding:7px 14px;border-radius:999px}
+.topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:clamp(20px,4vw,48px)}
+.topo h1{font-size:clamp(40px,6vw,72px);color:#FAF8F2}
+.topo p{margin:18px 0 0;color:#c7d3de;font-size:18px;max-width:46ch}
+.numeros{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.numeros div{border-left:2px solid var(--ouro);padding-left:12px}
+.numeros b{display:block;font-size:30px;font-weight:800;color:#FAF8F2;line-height:1.1;font-variant-numeric:tabular-nums}
+.numeros span{font-size:13.5px;color:#a9b8c6}
+.globo{position:relative;aspect-ratio:1;max-height:440px;justify-self:center;width:100%}
+.globo svg{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){.orbita{transform-origin:200px 200px;animation:gira 60s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}}
+.sec-cab{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sec-cab h2{font-size:clamp(26px,3.2vw,36px)}
+.sec-cab p{margin:0;color:var(--suave);font-size:15px}
+.colecoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.col{position:relative;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:10px;text-align:left;font:inherit;color:#FAF8F2;background:#0C2239}
+.col img,.col .fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.col .fx{background-image:repeating-radial-gradient(circle at 115% 30%,transparent 0 22px,#ffffff14 22px 23px),var(--g)}
+.col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#08182ae6 100%)}
+.col .rot{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.col .rot b{display:block;font-size:18px;font-weight:700}
+.col .rot span{display:block;font-size:13px;color:#d5dde5}
+.col .n{position:absolute;top:10px;right:12px;z-index:1;font-size:13px;font-weight:600;background:#08182acc;padding:2px 9px;border-radius:999px;color:var(--ouro)}
+.col[aria-pressed=true]{outline:3px solid var(--ouro);outline-offset:2px}
+.col:hover img,.col:hover .fx{transform:scale(1.04);transition:transform .4s}
+.filtro-ativo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 0;font-size:15px;color:var(--suave)}
+.limpar{font:inherit;font-size:14px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);border-radius:999px;padding:6px 12px;cursor:pointer}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.prancha{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;text-decoration:none;position:relative;overflow:hidden}
+.prancha::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--ouro),var(--barra))}
+.prancha:hover{border-color:var(--ouro);box-shadow:0 6px 20px #0c22391a}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--suave)}
+.tema{color:var(--ouro2);font-weight:600}
+.prancha h3{font-size:21px}
+.selo{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--aviso);color:var(--tinta);white-space:nowrap;font-weight:500}
+.rows{display:grid;gap:6px;font-size:13.5px}
+.row{display:grid;grid-template-columns:1.4em minmax(0,7.2em) minmax(0,1fr) max-content;gap:8px;align-items:center}
+.row .pos{color:var(--suave);font-weight:600;font-variant-numeric:tabular-nums}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row i{display:block;height:10px;border-radius:2px;background:var(--barra);opacity:.55}
+.row:first-child i{background:var(--ouro);opacity:1}
+.row:first-child .nm{font-weight:600}
 .row em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--suave)}
-.vazio{border:1px dashed var(--linha);padding:20px;color:var(--suave)}
-.ficha{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
-.ficha h2{font-size:clamp(30px,4.4vw,48px);margin:8px 0 14px}
-.grande .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) max-content;font-size:16px;gap:12px}
-.grande .row i{height:22px}
-.grande{display:grid;gap:10px}
-.ficha aside{border-left:3px solid var(--curva);padding-left:18px;font-size:15px}
-.ficha aside dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 16px}
-.ficha aside dt{color:var(--suave)}
-.ficha aside dd{margin:0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--rota);color:#fff;text-decoration:none;font-weight:600}
-.voltar{font:inherit;background:none;border:0;color:var(--suave);cursor:pointer;padding:0;text-decoration:underline}
-.aviso{background:var(--aviso);padding:12px 14px;font-size:14px;margin-top:16px}
-.nota{font-size:14px;color:var(--suave);max-width:70ch}
-footer{border-top:1px solid var(--linha);font-size:14px;color:var(--suave)}
-footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.cab,.ficha{grid-template-columns:minmax(0,1fr)}.ficha aside{border-left:0;border-top:3px solid var(--curva);padding:14px 0 0}.grande .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content;font-size:14px}}
+.vazio{border:1px dashed var(--linha);border-radius:10px;padding:24px;color:var(--suave)}
+.voltar{font:inherit;background:none;border:0;color:var(--suave);cursor:pointer;padding:0;text-decoration:underline;font-size:15px}
+.ficha{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;margin-top:14px}
+.ficha h2{font-size:clamp(32px,4.6vw,52px);margin:6px 0 12px}
+.grande{display:grid;gap:12px}
+.grande .row{grid-template-columns:1.6em minmax(0,10em) minmax(0,1fr) max-content;font-size:16px;gap:12px}
+.grande .row i{height:24px;border-radius:3px}
+.ficha aside{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:20px;font-size:15px;align-self:start}
+.ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;margin:0 0 18px}
+.ficha dt{color:var(--suave)}
+.ficha dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ouro);color:#0C2239;text-decoration:none;font-weight:700}
+.aviso{background:var(--aviso);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.nota{font-size:14.5px;color:var(--suave);max-width:72ch}
+footer{background:#08182a;color:#c7d3de;font-size:14px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.parceiros{display:flex;gap:22px 30px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.parceiros small{width:100%;text-align:right;color:#8fa1b3}
+.geo{font-weight:800;font-size:19px;letter-spacing:.04em;color:#F4F7FA;white-space:nowrap}
+.geo span{color:var(--ouro)}
+.parceiros img{height:44px;width:auto}
+footer a{color:#e6ecf2}
+@media(max-width:900px){.colecoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.topo,.ficha,footer .in{grid-template-columns:minmax(0,1fr)}.globo{max-width:220px;order:-1;margin-bottom:-10px}.parceiros{justify-content:flex-start}.parceiros small{text-align:left}.grande .row{grid-template-columns:1.4em minmax(0,6.5em) minmax(0,1fr) max-content;font-size:14px}.barra nav{font-size:14px}}
+@media(max-width:420px){.col .rot b{font-size:16px}}
 </style>
+</head><body>
 
-<header class="band topo"><div class="in">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="marca" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="100" r="78" stroke="#DCAF68" stroke-width="5"/>
+<ellipse cx="100" cy="100" rx="32" ry="78" stroke="#71C2C3" stroke-width="4"/>
+<path d="M26 100 H174 M44 62 Q100 82 156 62 M44 138 Q100 118 156 138" stroke="#71C2C3" stroke-width="3" opacity=".68"/>
+<path d="M43 142 C65 124 82 125 100 146 C119 125 136 124 157 142 M100 146 V174" stroke="#DCAF68" stroke-width="7"/>
+<path d="M63 159 Q82 150 100 161 Q118 150 137 159" stroke="#DCAF68" stroke-width="4"/>
+<circle cx="100" cy="25" r="6" fill="#DCAF68" stroke="none"/></g>
+</defs></svg>
+
+<header class="band hero"><div class="in">
   <div class="barra">
-    <a class="marca" href="#">Atlas Sapiens · Galeria</a>
-    <nav aria-label="Ligações do Atlas Sapiens">
-      <a id="lnk-portal" href="https://atlassapiens-v2-in7artes.vercel.app/">← Portal Atlas Sapiens</a>
-      <a id="lnk-testes" href="https://atlassapiens-v2-in7artes.vercel.app/#testes">Testes de conhecimentos</a>
+    <a class="lockup" href="#" aria-label="Atlas Sapiens, galeria"><svg viewBox="0 0 200 200"><use href="#marca"/></svg><div><b>ATLAS</b><span>SAPIENS</span></div></a>
+    <nav aria-label="Atlas Sapiens">
+      <a href="https://atlassapiens-v2-in7artes.vercel.app/">Portal</a>
+      <a href="#colecoes">Coleções</a>
+      <a href="#infografias">Infografias</a>
+      <a class="cta" href="https://atlassapiens-v2-in7artes.vercel.app/#testes">Testes</a>
     </nav>
   </div>
-  <div class="cab">
+  <div class="topo">
     <div>
       <h1>Galeria de infografias</h1>
-      <p>Rankings, mapas e cultura geral do universo Atlas Sapiens. Cada prancha indica o tema, a data, o projeto de origem e o teste de conhecimentos correspondente.</p>
+      <p>Os maiores do planeta, tema a tema. Rankings, mapas e cultura geral, cada um com a sua fonte e o seu teste de conhecimentos.</p>
+      <div class="numeros" id="numeros"></div>
     </div>
-    <div class="legenda">
-      <b>Legenda</b>
-      <dl>
-        <dt><span class="selo">Arquivo · rever</span></dt><dd>dados do arquivo editorial, a confirmar antes de serem apresentados como atuais</dd>
-        <dt><span style="color:var(--rota)">■</span> 1.º lugar</dt><dd>primeiro do ranking, destacado</dd>
-      </dl>
+    <div class="globo" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <g class="orbita" fill="none" stroke="#71C2C3" stroke-opacity=".22">
+          <circle cx="200" cy="200" r="196" stroke-dasharray="2 9"/>
+          <ellipse cx="200" cy="200" rx="196" ry="70" transform="rotate(-24 200 200)"/>
+          <circle cx="379" cy="120" r="4" fill="#DCAF68" stroke="none"/>
+        </g>
+        <circle cx="200" cy="200" r="150" fill="#0C2239" opacity=".55"/>
+        <g transform="translate(50 50) scale(1.5)"><use href="#marca"/></g>
+      </svg>
     </div>
   </div>
-  <div class="filtros" id="filtros" role="toolbar" aria-label="Coleções"></div>
 </div></header>
 
-<main class="band"><div class="in" id="vista"></div></main>
+<section class="band" id="colecoes"><div class="in">
+  <div class="sec-cab"><h2>Coleções</h2><p>Escolha uma coleção para filtrar as infografias.</p></div>
+  <div class="colecoes" id="cols"></div>
+</div></section>
+
+<main class="band" id="infografias" style="padding-top:0"><div class="in" id="vista"></div></main>
 
 <footer class="band"><div class="in">
-  <span>Atlas Sapiens · atlassapiens.com · Galeria do Conhecimento</span>
-  <a href="https://atlassapiens-v2-in7artes.vercel.app/">Voltar ao portal</a>
+  <div>
+    <a class="lockup" href="#"><svg viewBox="0 0 200 200"><use href="#marca"/></svg><div><b>ATLAS</b><span>SAPIENS</span></div></a>
+    <p style="margin:14px 0 0">atlassapiens.com · Galeria do Conhecimento · <a href="https://atlassapiens-v2-in7artes.vercel.app/">Voltar ao portal</a></p>
+  </div>
+  <div class="parceiros">
+    <small>Conteúdos de</small>
+    <span class="geo">GEO <span>INTERNACIONAL</span></span>
+    <img src="assets/in7artes_white.svg" alt="IN7ARTES">
+  </div>
 </div></footer>
 
 <script id="catalogo" type="application/json">
 {
 "colecoes":[
- {"id":"top","nome":"Atlas TOP","desc":"Rankings mundiais"},
- {"id":"geo","nome":"Atlas GEO","desc":"Geopolítica e economia"},
- {"id":"arts","nome":"Atlas Arts","desc":"Artes e artistas"},
- {"id":"history","nome":"Atlas History","desc":"História e civilizações"},
- {"id":"science","nome":"Atlas Science","desc":"Ciência e astronomia"},
- {"id":"nature","nome":"Atlas Nature","desc":"Natureza e biodiversidade"},
- {"id":"maps","nome":"Atlas Maps","desc":"Mapas e geografia"},
- {"id":"future","nome":"Atlas Future","desc":"Tecnologia e inovação"}
+ {"id":"top","nome":"Atlas TOP","desc":"Rankings mundiais","g":"linear-gradient(135deg,#0C2239,#19728A)"},
+ {"id":"geo","nome":"Atlas GEO","desc":"Geopolítica e economia","img":"assets/banner_politics.jpg"},
+ {"id":"arts","nome":"Atlas Arts","desc":"Artes e artistas","img":"assets/banner_arts.jpg"},
+ {"id":"history","nome":"Atlas History","desc":"História e civilizações","img":"assets/banner_history.jpg"},
+ {"id":"science","nome":"Atlas Science","desc":"Ciência e astronomia","img":"assets/banner_science.jpg"},
+ {"id":"nature","nome":"Atlas Nature","desc":"Natureza e biodiversidade","g":"linear-gradient(135deg,#0b2a24,#2f7a55)"},
+ {"id":"maps","nome":"Atlas Maps","desc":"Mapas e geografia","img":"assets/banner_geo.jpg"},
+ {"id":"future","nome":"Atlas Future","desc":"Tecnologia e inovação","g":"linear-gradient(135deg,#0C2239,#5b3f8f)"}
 ],
 "itens":[
  {"id":"maiores-economias","tema":"Economia","titulo":"Maiores economias mundiais","colecoes":["top","geo"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"PIB nominal, biliões de USD","fonte":"FMI, World Economic Outlook (estimativas 2024)","dados":[["EUA",29.2],["China",18.7],["Alemanha",4.7],["Japão",4.0],["Índia",3.9]],"nota":"Valores em dólares correntes; mudam todos os anos com o câmbio."},
@@ -138,35 +203,34 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const num=v=>v.toLocaleString('pt-PT',{maximumFractionDigits:2});
 const dataPT=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'});
 const nomeCol=id=>(C.colecoes.find(c=>c.id===id)||{}).nome||id;
-const teste=it=>PORTAL+'#teste-'+it.id;
-let filtro='todas';
+const conta=id=>C.itens.filter(i=>i.colecoes.includes(id)).length;
+let filtro=null;
+document.getElementById('numeros').innerHTML=[[C.itens.length,'infografias'],[C.colecoes.length,'coleções'],[C.itens.reduce((s,i)=>s+i.dados.length,0),'dados comparados']].map(n=>'<div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>').join('');
 const barras=(it,cls)=>{const m=Math.max(...it.dados.map(d=>d[1]));
-  return '<div class="'+cls+'">'+it.dados.map(d=>'<div class="row"><span>'+esc(d[0])+'</span><i style="width:'+(d[1]/m*100).toFixed(1)+'%"></i><em>'+num(d[1])+'</em></div>').join('')+'</div>'};
-const desenharFiltros=()=>{
-  const n=id=>id==='todas'?C.itens.length:C.itens.filter(i=>i.colecoes.includes(id)).length;
-  const bs=[{id:'todas',nome:'Todas'}].concat(C.colecoes);
-  document.getElementById('filtros').innerHTML=bs.map(c=>'<button data-f="'+c.id+'" aria-pressed="'+(filtro===c.id)+'">'+esc(c.nome)+'<small>'+n(c.id)+'</small></button>').join('');
+  return '<div class="'+cls+'">'+it.dados.map((d,k)=>'<div class="row"><span class="pos">'+(k+1)+'</span><span class="nm">'+esc(d[0])+'</span><i style="width:'+(d[1]/m*100).toFixed(1)+'%"></i><em>'+num(d[1])+'</em></div>').join('')+'</div>'};
+const desenharCols=()=>{
+  document.getElementById('cols').innerHTML=C.colecoes.map(c=>'<button class="col" data-f="'+c.id+'" aria-pressed="'+(filtro===c.id)+'">'+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':'<div class="fx" style="--g:'+esc(c.g)+'"></div>')+'<span class="n">'+conta(c.id)+'</span><span class="rot"><b>'+esc(c.nome)+'</b><span>'+esc(c.desc)+'</span></span></button>').join('');
 };
 const grelha=()=>{
-  const lista=filtro==='todas'?C.itens:C.itens.filter(i=>i.colecoes.includes(filtro));
+  const lista=filtro?C.itens.filter(i=>i.colecoes.includes(filtro)):C.itens;
   const col=C.colecoes.find(c=>c.id===filtro);
-  let h='';
-  if(col)h+='<p class="nota" style="margin:0 0 16px">'+esc(col.nome)+' · '+esc(col.desc)+'</p>';
+  let h='<div class="sec-cab"><h2>'+(col?esc(col.nome):'Todas as infografias')+'</h2><p>'+lista.length+' '+(lista.length===1?'infografia':'infografias')+(col?' · '+esc(col.desc):'')+'</p></div>';
+  if(col)h+='<div class="filtro-ativo" style="margin:-8px 0 18px"><button class="limpar" id="limpar">Mostrar todas</button></div>';
   if(!lista.length)h+='<div class="vazio">Ainda sem infografias nesta coleção. As próximas entradas ficam catalogadas aqui por tema, título, data, projeto de origem e teste.</div>';
-  else h+='<div class="grelha">'+lista.map(it=>'<a class="prancha" href="#'+esc(it.id)+'"><div class="meta"><span>'+esc(it.tema)+' · '+esc(it.colecoes.map(nomeCol).join(', '))+'</span>'+(it.estado==='arquivo'?'<span class="selo">Arquivo · rever</span>':'')+'</div><h3>'+esc(it.titulo)+'</h3>'+barras(it,'rows')+'<div class="meta"><span>'+esc(it.unidade)+'</span><span>'+dataPT(it.data)+'</span></div></a>').join('')+'</div>';
-  h+='<p class="nota" style="margin-top:28px">Primeira publicação: dez temas recuperados do arquivo «Os Maiores» do GEO Internacional, com cinco entradas cada. Os rankings completos TOP 25 e as imagens originais serão acrescentados à medida que forem revistos.</p>';
+  else h+='<div class="grelha">'+lista.map(it=>'<a class="prancha" href="#'+esc(it.id)+'"><div class="meta"><span class="tema">'+esc(it.tema)+'</span>'+(it.estado==='arquivo'?'<span class="selo">Arquivo · rever</span>':'')+'</div><h3>'+esc(it.titulo)+'</h3>'+barras(it,'rows')+'<div class="meta"><span>'+esc(it.unidade)+'</span><span>'+dataPT(it.data)+'</span></div></a>').join('')+'</div>';
+  h+='<p class="nota" style="margin-top:28px">Primeira publicação: dez temas recuperados do arquivo «Os Maiores» do GEO Internacional, cinco entradas cada. Os rankings completos TOP 25 e as imagens originais serão acrescentados à medida que forem revistos.</p>';
   document.getElementById('vista').innerHTML=h;
+  const l=document.getElementById('limpar');if(l)l.onclick=()=>{filtro=null;desenharCols();grelha();};
 };
 const ficha=it=>{
-  document.getElementById('vista').innerHTML='<button class="voltar" id="voltar">← Todas as infografias</button><div class="ficha"><div><h2>'+esc(it.titulo)+'</h2><p class="nota" style="margin:0 0 18px">'+esc(it.unidade)+' · top 5</p>'+barras(it,'grande')+'<p class="nota" style="margin-top:18px">'+esc(it.nota)+'</p></div><aside><dl><dt>Tema</dt><dd>'+esc(it.tema)+'</dd><dt>Coleção</dt><dd>'+esc(it.colecoes.map(nomeCol).join(', '))+'</dd><dt>Data</dt><dd>'+dataPT(it.data)+'</dd><dt>Origem</dt><dd>'+esc(it.origem)+'</dd><dt>Fonte</dt><dd>'+esc(it.fonte)+'</dd></dl><a class="btn" href="'+esc(teste(it))+'">Fazer o teste de conhecimentos</a>'+(it.estado==='arquivo'?'<div class="aviso">Dados de arquivo. Rever valores e ano de referência antes de os apresentar como informação atual.</div>':'')+'</aside></div>';
-  document.getElementById('voltar').onclick=()=>{location.hash='';};
-  window.scrollTo(0,0);
+  document.getElementById('vista').innerHTML='<button class="voltar" id="voltar">← Todas as infografias</button><div class="ficha"><div><span class="tema" style="color:var(--ouro2);font-weight:600">'+esc(it.tema)+' · '+esc(it.colecoes.map(nomeCol).join(', '))+'</span><h2>'+esc(it.titulo)+'</h2><p class="nota" style="margin:0 0 20px">'+esc(it.unidade)+' · top 5</p>'+barras(it,'grande')+'<p class="nota" style="margin-top:20px">'+esc(it.nota)+'</p></div><aside><dl><dt>Tema</dt><dd>'+esc(it.tema)+'</dd><dt>Data</dt><dd>'+dataPT(it.data)+'</dd><dt>Origem</dt><dd>'+esc(it.origem)+'</dd><dt>Fonte</dt><dd>'+esc(it.fonte)+'</dd></dl><a class="btn" href="'+esc(PORTAL+'#teste-'+it.id)+'">Fazer o teste de conhecimentos</a>'+(it.estado==='arquivo'?'<div class="aviso">Dados de arquivo. Rever valores e ano de referência antes de os apresentar como informação atual.</div>':'')+'</aside></div>';
+  document.getElementById('voltar').onclick=()=>{location.hash='infografias';};
+  document.getElementById('infografias').scrollIntoView();
 };
 const rota=()=>{const id=location.hash.slice(1);const it=C.itens.find(i=>i.id===id);it?ficha(it):grelha();};
-document.getElementById('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;desenharFiltros();if(location.hash)location.hash='';else grelha();});
+document.getElementById('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=filtro===b.dataset.f?null:b.dataset.f;desenharCols();if(C.itens.some(i=>'#'+i.id===location.hash))history.replaceState(null,'','#infografias');grelha();document.getElementById('infografias').scrollIntoView({behavior:'smooth'});});
 window.addEventListener('hashchange',rota);
-desenharFiltros();rota();
+desenharCols();rota();
 }
 </script>
-
 </body></html>
