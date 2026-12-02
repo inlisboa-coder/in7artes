@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Galeria Atlas Sapiens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Galeria de infografias Atlas Sapiens: rankings mundiais, geografia, natureza e cultura geral.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday: galeria editorial de cultura geral
+   IDEA uma folha de atlas: legenda à margem, mar e terra como campos de cor, cada infografia é uma "prancha"
+   PICTURE a grelha de pranchas, cada uma com o seu ranking desenhado em barras; na ficha, a barra grande
+   COLOUR mar #bfe3ee, terra #fbfbf2, castanho de curva de nível #a8551b, tinta #13242e, magenta de rota #d6127e
+   TYPE Overpass 800 + Overpass
+   LAYOUT faixa de mar com título e filtros por coleção; grelha de pranchas por baixo; no telemóvel uma coluna */
+:root{color-scheme:light dark;
+--mar:light-dark(#bfe3ee,#0f2a35);--terra:light-dark(#fbfbf2,#0d1c24);--cartao:light-dark(#ffffff,#132630);
+--tinta:light-dark(#13242e,#e8f1f3);--suave:light-dark(#4a5e68,#9fb4bc);--curva:light-dark(#a8551b,#e0955c);
+--rota:light-dark(#d6127e,#ff5fae);--linha:light-dark(#d9dccf,#25414d);--aviso:light-dark(#fff1d6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--terra);color:var(--tinta);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rota);outline-offset:3px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.topo{background:var(--mar);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:14px}
+.marca{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.barra nav{display:flex;gap:6px 18px;flex-wrap:wrap}
+.barra nav a{text-decoration:none;color:var(--suave)}
+.barra nav a:hover{color:var(--tinta)}
+.cab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:28px}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+.cab p{margin:0;color:var(--suave);max-width:52ch}
+.legenda{background:var(--terra);border:1px solid var(--linha);padding:14px 16px;font-size:14px}
+.legenda b{display:block;font-size:13px;color:var(--curva);margin-bottom:6px}
+.legenda dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
+.legenda dd{margin:0;color:var(--suave)}
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:24px;padding-bottom:2px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;font:inherit;font-size:14px;white-space:nowrap;border:1px solid var(--tinta);background:transparent;color:var(--tinta);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--mar)}
+.filtros small{opacity:.7;margin-left:4px}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.prancha{background:var(--cartao);border:1px solid var(--linha);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;text-decoration:none;cursor:pointer}
+.prancha:hover{border-color:var(--curva)}
+.prancha .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--suave)}
+.prancha h3{font-size:22px}
+.selo{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:var(--aviso);color:var(--tinta);white-space:nowrap}
+.rows{display:grid;gap:5px;font-size:13.5px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;gap:8px;align-items:center}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row i{display:block;height:10px;background:var(--curva);opacity:.55}
+.row:first-child i{background:var(--rota);opacity:1}
+.row em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--suave)}
+.vazio{border:1px dashed var(--linha);padding:20px;color:var(--suave)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.ficha h2{font-size:clamp(30px,4.4vw,48px);margin:8px 0 14px}
+.grande .row{grid-template-columns:minmax(0,10em) minmax(0,1fr) max-content;font-size:16px;gap:12px}
+.grande .row i{height:22px}
+.grande{display:grid;gap:10px}
+.ficha aside{border-left:3px solid var(--curva);padding-left:18px;font-size:15px}
+.ficha aside dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0 0 16px}
+.ficha aside dt{color:var(--suave)}
+.ficha aside dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--rota);color:#fff;text-decoration:none;font-weight:600}
+.voltar{font:inherit;background:none;border:0;color:var(--suave);cursor:pointer;padding:0;text-decoration:underline}
+.aviso{background:var(--aviso);padding:12px 14px;font-size:14px;margin-top:16px}
+.nota{font-size:14px;color:var(--suave);max-width:70ch}
+footer{border-top:1px solid var(--linha);font-size:14px;color:var(--suave)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.cab,.ficha{grid-template-columns:minmax(0,1fr)}.ficha aside{border-left:0;border-top:3px solid var(--curva);padding:14px 0 0}.grande .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content;font-size:14px}}
+</style>
+
+<header class="band topo"><div class="in">
+  <div class="barra">
+    <a class="marca" href="#">Atlas Sapiens · Galeria</a>
+    <nav aria-label="Ligações do Atlas Sapiens">
+      <a id="lnk-portal" href="https://atlassapiens-v2-in7artes.vercel.app/">← Portal Atlas Sapiens</a>
+      <a id="lnk-testes" href="https://atlassapiens-v2-in7artes.vercel.app/#testes">Testes de conhecimentos</a>
+    </nav>
+  </div>
+  <div class="cab">
+    <div>
+      <h1>Galeria de infografias</h1>
+      <p>Rankings, mapas e cultura geral do universo Atlas Sapiens. Cada prancha indica o tema, a data, o projeto de origem e o teste de conhecimentos correspondente.</p>
+    </div>
+    <div class="legenda">
+      <b>Legenda</b>
+      <dl>
+        <dt><span class="selo">Arquivo · rever</span></dt><dd>dados do arquivo editorial, a confirmar antes de serem apresentados como atuais</dd>
+        <dt><span style="color:var(--rota)">■</span> 1.º lugar</dt><dd>primeiro do ranking, destacado</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="filtros" id="filtros" role="toolbar" aria-label="Coleções"></div>
+</div></header>
+
+<main class="band"><div class="in" id="vista"></div></main>
+
+<footer class="band"><div class="in">
+  <span>Atlas Sapiens · atlassapiens.com · Galeria do Conhecimento</span>
+  <a href="https://atlassapiens-v2-in7artes.vercel.app/">Voltar ao portal</a>
+</div></footer>
+
+<script id="catalogo" type="application/json">
+{
+"colecoes":[
+ {"id":"top","nome":"Atlas TOP","desc":"Rankings mundiais"},
+ {"id":"geo","nome":"Atlas GEO","desc":"Geopolítica e economia"},
+ {"id":"arts","nome":"Atlas Arts","desc":"Artes e artistas"},
+ {"id":"history","nome":"Atlas History","desc":"História e civilizações"},
+ {"id":"science","nome":"Atlas Science","desc":"Ciência e astronomia"},
+ {"id":"nature","nome":"Atlas Nature","desc":"Natureza e biodiversidade"},
+ {"id":"maps","nome":"Atlas Maps","desc":"Mapas e geografia"},
+ {"id":"future","nome":"Atlas Future","desc":"Tecnologia e inovação"}
+],
+"itens":[
+ {"id":"maiores-economias","tema":"Economia","titulo":"Maiores economias mundiais","colecoes":["top","geo"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"PIB nominal, biliões de USD","fonte":"FMI, World Economic Outlook (estimativas 2024)","dados":[["EUA",29.2],["China",18.7],["Alemanha",4.7],["Japão",4.0],["Índia",3.9]],"nota":"Valores em dólares correntes; mudam todos os anos com o câmbio."},
+ {"id":"paises-populosos","tema":"Demografia","titulo":"Países mais populosos","colecoes":["top","geo"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"milhões de habitantes","fonte":"ONU, World Population Prospects 2024","dados":[["Índia",1451],["China",1419],["EUA",345],["Indonésia",283],["Paquistão",251]],"nota":"A Índia ultrapassou a China em 2023."},
+ {"id":"maiores-paises","tema":"Território","titulo":"Maiores países","colecoes":["top","maps"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"milhões de km²","fonte":"ONU, Demographic Yearbook; CIA World Factbook","dados":[["Rússia",17.10],["Canadá",9.98],["EUA",9.83],["China",9.60],["Brasil",8.52]],"nota":"A ordem entre EUA e China depende de incluir ou não águas interiores e costeiras."},
+ {"id":"maiores-cidades","tema":"Urbanismo","titulo":"Maiores cidades","colecoes":["top","geo"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"milhões de habitantes (aglomeração)","fonte":"ONU, World Urbanization Prospects 2025","dados":[["Jacarta",41.9],["Daca",36.6],["Tóquio",33.4],["Nova Deli",30.2],["Xangai",29.6]],"nota":"Os rankings de cidades variam muito com a definição de área urbana."},
+ {"id":"cumes-elevados","tema":"Montanhas","titulo":"Cumes mais elevados","colecoes":["top","nature"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"metros de altitude","fonte":"Medições oficiais Nepal/China (Everest 2020)","dados":[["Everest",8849],["K2",8611],["Kangchenjunga",8586],["Lhotse",8516],["Makalu",8485]],"nota":"Os 14 picos acima de 8000 m ficam todos nos Himalaias e no Karakoram."},
+ {"id":"rios-planeta","tema":"Rios","titulo":"Grandes sistemas fluviais","colecoes":["top","nature"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores · Rios do Planeta (reel V3)","estado":"arquivo","unidade":"km de extensão","fonte":"Encyclopaedia Britannica; USGS","dados":[["Nilo",6650],["Amazonas",6400],["Yangtzé",6300],["Mississípi-Missouri",6275],["Ienissei",5539]],"nota":"Nilo e Amazonas disputam o 1.º lugar consoante a nascente considerada."},
+ {"id":"lagos","tema":"Lagos","titulo":"Maiores superfícies lacustres","colecoes":["top","nature"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"km² de superfície","fonte":"Encyclopaedia Britannica; ILEC","dados":[["Mar Cáspio",371000],["Superior",82100],["Vitória",68870],["Huron",59600],["Michigan",58000]],"nota":"O Cáspio é contado como lago por não ter ligação ao oceano."},
+ {"id":"desertos","tema":"Desertos","titulo":"Desertos quentes e polares","colecoes":["top","nature"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"milhões de km²","fonte":"USGS; Encyclopaedia Britannica","dados":[["Antártida",14.0],["Ártico",13.9],["Saara",9.2],["Arábia",2.33],["Gobi",1.30]],"nota":"Deserto define-se pela pouca precipitação, não pelo calor."},
+ {"id":"ilhas","tema":"Ilhas","titulo":"Maiores ilhas do planeta","colecoes":["top","maps"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"mil km²","fonte":"ONU, Islands Directory","dados":[["Gronelândia",2166],["Nova Guiné",786],["Bornéu",743],["Madagáscar",587],["Baffin",507]],"nota":"A Austrália é considerada continente e fica fora da lista."},
+ {"id":"oceanos","tema":"Oceanos","titulo":"Oceanos e mares","colecoes":["top","maps","nature"],"data":"2026-11-02","origem":"GEO Internacional · Os Maiores","estado":"arquivo","unidade":"milhões de km²","fonte":"NOAA; Encyclopaedia Britannica","dados":[["Pacífico",165.2],["Atlântico",106.5],["Índico",70.6],["Antártico",21.96],["Ártico",14.06]],"nota":"O Pacífico cobre cerca de um terço da superfície da Terra."}
+]
+}
+</script>
+
+<script>
+{
+const C=JSON.parse(document.getElementById('catalogo').textContent);
+const PORTAL='https://atlassapiens-v2-in7artes.vercel.app/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>v.toLocaleString('pt-PT',{maximumFractionDigits:2});
+const dataPT=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'});
+const nomeCol=id=>(C.colecoes.find(c=>c.id===id)||{}).nome||id;
+const teste=it=>PORTAL+'#teste-'+it.id;
+let filtro='todas';
+const barras=(it,cls)=>{const m=Math.max(...it.dados.map(d=>d[1]));
+  return '<div class="'+cls+'">'+it.dados.map(d=>'<div class="row"><span>'+esc(d[0])+'</span><i style="width:'+(d[1]/m*100).toFixed(1)+'%"></i><em>'+num(d[1])+'</em></div>').join('')+'</div>'};
+const desenharFiltros=()=>{
+  const n=id=>id==='todas'?C.itens.length:C.itens.filter(i=>i.colecoes.includes(id)).length;
+  const bs=[{id:'todas',nome:'Todas'}].concat(C.colecoes);
+  document.getElementById('filtros').innerHTML=bs.map(c=>'<button data-f="'+c.id+'" aria-pressed="'+(filtro===c.id)+'">'+esc(c.nome)+'<small>'+n(c.id)+'</small></button>').join('');
+};
+const grelha=()=>{
+  const lista=filtro==='todas'?C.itens:C.itens.filter(i=>i.colecoes.includes(filtro));
+  const col=C.colecoes.find(c=>c.id===filtro);
+  let h='';
+  if(col)h+='<p class="nota" style="margin:0 0 16px">'+esc(col.nome)+' · '+esc(col.desc)+'</p>';
+  if(!lista.length)h+='<div class="vazio">Ainda sem infografias nesta coleção. As próximas entradas ficam catalogadas aqui por tema, título, data, projeto de origem e teste.</div>';
+  else h+='<div class="grelha">'+lista.map(it=>'<a class="prancha" href="#'+esc(it.id)+'"><div class="meta"><span>'+esc(it.tema)+' · '+esc(it.colecoes.map(nomeCol).join(', '))+'</span>'+(it.estado==='arquivo'?'<span class="selo">Arquivo · rever</span>':'')+'</div><h3>'+esc(it.titulo)+'</h3>'+barras(it,'rows')+'<div class="meta"><span>'+esc(it.unidade)+'</span><span>'+dataPT(it.data)+'</span></div></a>').join('')+'</div>';
+  h+='<p class="nota" style="margin-top:28px">Primeira publicação: dez temas recuperados do arquivo «Os Maiores» do GEO Internacional, com cinco entradas cada. Os rankings completos TOP 25 e as imagens originais serão acrescentados à medida que forem revistos.</p>';
+  document.getElementById('vista').innerHTML=h;
+};
+const ficha=it=>{
+  document.getElementById('vista').innerHTML='<button class="voltar" id="voltar">← Todas as infografias</button><div class="ficha"><div><h2>'+esc(it.titulo)+'</h2><p class="nota" style="margin:0 0 18px">'+esc(it.unidade)+' · top 5</p>'+barras(it,'grande')+'<p class="nota" style="margin-top:18px">'+esc(it.nota)+'</p></div><aside><dl><dt>Tema</dt><dd>'+esc(it.tema)+'</dd><dt>Coleção</dt><dd>'+esc(it.colecoes.map(nomeCol).join(', '))+'</dd><dt>Data</dt><dd>'+dataPT(it.data)+'</dd><dt>Origem</dt><dd>'+esc(it.origem)+'</dd><dt>Fonte</dt><dd>'+esc(it.fonte)+'</dd></dl><a class="btn" href="'+esc(teste(it))+'">Fazer o teste de conhecimentos</a>'+(it.estado==='arquivo'?'<div class="aviso">Dados de arquivo. Rever valores e ano de referência antes de os apresentar como informação atual.</div>':'')+'</aside></div>';
+  document.getElementById('voltar').onclick=()=>{location.hash='';};
+  window.scrollTo(0,0);
+};
+const rota=()=>{const id=location.hash.slice(1);const it=C.itens.find(i=>i.id===id);it?ficha(it):grelha();};
+document.getElementById('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;desenharFiltros();if(location.hash)location.hash='';else grelha();});
+window.addEventListener('hashchange',rota);
+desenharFiltros();rota();
+}
+</script>
+
+</body></html>
